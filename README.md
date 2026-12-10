@@ -1,2 +1,13 @@
-# saas-analytics-dashboard
-A modern, production-quality SaaS analytics dashboard for companies. The application provides a centralized platform for monitoring business performance, customer activity, revenue, subscriptions, and product usage.
+# SaaS Analytics Dashboard
+
+This folder is the entire application. It does not depend on any other project in the parent repository.
+
+## Scripts
+
+```bash
+npm run dev
+npm run build
+npm run lint
+```
+
+`npm run dev` starts the app at http://localhost:3000.
