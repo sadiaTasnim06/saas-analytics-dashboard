@@ -1,7 +1,5 @@
+import { DesignPreview } from "@/components/design-preview"
+
 export default function Home() {
-  return (
-    <main>
-      <div>Hello world!</div>
-    </main>
-  );
+  return <DesignPreview />
 }
