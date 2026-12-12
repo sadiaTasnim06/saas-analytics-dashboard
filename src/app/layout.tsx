@@ -9,8 +9,11 @@ const bodyFont = Source_Sans_3({
 })
 
 export const metadata: Metadata = {
-  title: "Northstar Analytics",
-  description: "Design system preview for the Northstar analytics dashboard.",
+  title: {
+    default: "Northstar Analytics",
+    template: "%s · Northstar Analytics",
+  },
+  description: "Monitor revenue, customers, subscriptions, and product usage.",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
