@@ -1,0 +1,143 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  ANALYST
+}
+
+enum Plan {
+  STARTER
+  GROWTH
+  SCALE
+}
+
+enum CustomerStatus {
+  SIGNED_UP
+  TRIALING
+  ACTIVATED
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+enum BillingInterval {
+  MONTH
+  YEAR
+}
+
+enum SubscriptionEventType {
+  STARTED
+  UPGRADED
+  DOWNGRADED
+  REACTIVATED
+  CANCELED
+}
+
+enum TransactionStatus {
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id           String    @id
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Customer {
+  id             String           @id
+  name           String
+  email          String           @unique
+  company        String
+  country        String
+  status         CustomerStatus
+  signedUpAt     DateTime
+  trialStartedAt DateTime?
+  activatedAt    DateTime?
+  subscriptions  Subscription[]
+  events         SubscriptionEvent[]
+  transactions   Transaction[]
+
+  @@index([signedUpAt])
+  @@index([status])
+}
+
+model Subscription {
+  id                 String               @id
+  customerId         String
+  customer           Customer             @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  plan               Plan
+  status             SubscriptionStatus
+  interval           BillingInterval
+  mrrCents           Int
+  startedAt          DateTime
+  canceledAt         DateTime?
+  currentPeriodEnd   DateTime
+  cancelAtPeriodEnd  Boolean
+  events             SubscriptionEvent[]
+  transactions       Transaction[]
+
+  @@index([customerId])
+  @@index([status])
+  @@index([currentPeriodEnd])
+}
+
+model SubscriptionEvent {
+  id             String                @id
+  subscriptionId String
+  subscription   Subscription          @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  customerId     String
+  customer       Customer              @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  type           SubscriptionEventType
+  plan           Plan
+  mrrCents       Int
+  mrrDeltaCents  Int
+  occurredAt     DateTime
+
+  @@index([subscriptionId, occurredAt])
+  @@index([customerId, occurredAt])
+  @@index([occurredAt])
+}
+
+model Transaction {
+  id             String            @id
+  customerId     String
+  customer       Customer          @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  subscriptionId String
+  subscription   Subscription      @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  amountCents    Int
+  status         TransactionStatus
+  occurredAt     DateTime
+
+  @@index([customerId, occurredAt])
+  @@index([subscriptionId, occurredAt])
+  @@index([status, occurredAt])
+}
