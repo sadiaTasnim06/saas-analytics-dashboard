@@ -80,6 +80,7 @@ describe("calculateOverview", () => {
     const day = "2026-04-01T00:00:00.000Z"
     const result = calculateOverview(
       {
+        customers: [],
         events: [
           subscriptionEvent("sub_1", "cus_1", "STARTED", "STARTER", 1000, day),
           subscriptionEvent("sub_2", "cus_1", "STARTED", "GROWTH", 250, day),
@@ -98,6 +99,7 @@ describe("calculateOverview", () => {
   it("does not count a cancellation as churn when the subscription is active again", () => {
     const result = calculateOverview(
       {
+        customers: [],
         events: [
           subscriptionEvent("sub_1", "cus_1", "STARTED", "STARTER", 1000, "2026-01-01"),
           subscriptionEvent("sub_1", "cus_1", "CANCELED", "STARTER", 0, "2026-02-01"),
@@ -116,6 +118,7 @@ describe("calculateOverview", () => {
 
 function fixture(): MetricHistory {
   return {
+    customers: [],
     events: [
       subscriptionEvent("sub_a", "cus_a", "STARTED", "STARTER", 1000, "2026-01-01"),
       subscriptionEvent("sub_a", "cus_a", "UPGRADED", "GROWTH", 2000, "2026-02-15"),

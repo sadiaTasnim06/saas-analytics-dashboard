@@ -39,7 +39,15 @@ export type MetricTransaction = {
   occurredAt: Date
 }
 
+export type MetricCustomer = {
+  id: string
+  signedUpAt: Date
+  trialStartedAt: Date | null
+  activatedAt: Date | null
+}
+
 export type MetricHistory = {
+  customers: MetricCustomer[]
   events: MetricEvent[]
   transactions: MetricTransaction[]
 }
@@ -60,4 +68,63 @@ export type OverviewMetrics = {
   arpuCents: number | null
   /** Ending MRR of customers who already had MRR at `from`, divided by that starting MRR. */
   nrr: Ratio
+}
+
+export type RevenueTrendPoint = {
+  start: Date
+  netCents: number
+}
+
+export type UserGrowthPoint = {
+  start: Date
+  newCustomers: number
+  activeCustomers: number
+}
+
+export type PlanCount = {
+  plan: Plan
+  subscriptions: number
+}
+
+export type AcquisitionPoint = {
+  start: Date
+  customers: number
+}
+
+export type CohortRow = {
+  month: Date
+  /** Share still active at the end of each month, starting with the acquisition month. */
+  retention: number[]
+}
+
+export type MrrMovement = {
+  newCents: number
+  expansionCents: number
+  reactivationCents: number
+  contractionCents: number
+  churnedCents: number
+}
+
+export type PlanRevenue = {
+  plan: Plan
+  netCents: number
+}
+
+export type ConversionFunnel = {
+  signedUp: number
+  trial: number
+  activated: number
+  paying: number
+  retained: number
+}
+
+export type ChartMetrics = {
+  revenueTrend: RevenueTrendPoint[]
+  userGrowth: UserGrowthPoint[]
+  subscriptionDistribution: PlanCount[]
+  acquisition: AcquisitionPoint[]
+  cohorts: CohortRow[]
+  mrrMovement: MrrMovement
+  revenueByPlan: PlanRevenue[]
+  funnel: ConversionFunnel
 }
