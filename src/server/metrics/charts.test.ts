@@ -106,6 +106,7 @@ describe("calculateCharts", () => {
   it("buckets revenue by day and by week, and keeps days with no payments", () => {
     const payments: MetricHistory = {
       customers: [],
+      subscriptions: [],
       events: [subscriptionEvent("sub_w", "cus_w", "STARTED", "STARTER", 100, "2026-01-01")],
       transactions: [
         payment("sub_w", "cus_w", 100, "SUCCEEDED", "2026-01-07"),
@@ -150,6 +151,7 @@ function fixture(): MetricHistory {
       customer("cus_f", "2026-02-02", null, null),
       customer("cus_g", "2026-02-10", "2026-03-01", null),
     ],
+    subscriptions: [],
     events: [
       subscriptionEvent("sub_a", "cus_a", "STARTED", "STARTER", 1000, "2026-01-10"),
       subscriptionEvent("sub_a", "cus_a", "UPGRADED", "GROWTH", 2500, "2026-01-20"),

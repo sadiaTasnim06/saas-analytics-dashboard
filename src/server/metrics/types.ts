@@ -46,8 +46,16 @@ export type MetricCustomer = {
   activatedAt: Date | null
 }
 
+export type MetricSubscription = {
+  id: string
+  customerId: string
+  currentPeriodEnd: Date
+  cancelAtPeriodEnd: boolean
+}
+
 export type MetricHistory = {
   customers: MetricCustomer[]
+  subscriptions: MetricSubscription[]
   events: MetricEvent[]
   transactions: MetricTransaction[]
 }
@@ -116,6 +124,21 @@ export type ConversionFunnel = {
   activated: number
   paying: number
   retained: number
+}
+
+export type FailedPayments = {
+  count: number
+  amountCents: number
+}
+
+export type OperationalMetrics = {
+  failedPayments: FailedPayments
+  /** Succeeded charges divided by succeeded plus failed charges. Refunds are excluded. */
+  paymentSuccessRate: Ratio
+  upcomingRenewals: number
+  atRiskCustomers: number
+  /** Refund amount divided by succeeded charge amount. */
+  refundRate: Ratio
 }
 
 export type ChartMetrics = {

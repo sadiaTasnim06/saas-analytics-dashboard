@@ -81,6 +81,7 @@ describe("calculateOverview", () => {
     const result = calculateOverview(
       {
         customers: [],
+        subscriptions: [],
         events: [
           subscriptionEvent("sub_1", "cus_1", "STARTED", "STARTER", 1000, day),
           subscriptionEvent("sub_2", "cus_1", "STARTED", "GROWTH", 250, day),
@@ -100,6 +101,7 @@ describe("calculateOverview", () => {
     const result = calculateOverview(
       {
         customers: [],
+        subscriptions: [],
         events: [
           subscriptionEvent("sub_1", "cus_1", "STARTED", "STARTER", 1000, "2026-01-01"),
           subscriptionEvent("sub_1", "cus_1", "CANCELED", "STARTER", 0, "2026-02-01"),
@@ -119,6 +121,7 @@ describe("calculateOverview", () => {
 function fixture(): MetricHistory {
   return {
     customers: [],
+    subscriptions: [],
     events: [
       subscriptionEvent("sub_a", "cus_a", "STARTED", "STARTER", 1000, "2026-01-01"),
       subscriptionEvent("sub_a", "cus_a", "UPGRADED", "GROWTH", 2000, "2026-02-15"),
