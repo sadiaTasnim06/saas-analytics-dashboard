@@ -1,6 +1,30 @@
-import type { ReactNode } from "react"
+import { Flex, Text } from "@chakra-ui/react"
+import { redirect } from "next/navigation"
+import { Suspense, type ReactNode } from "react"
 import { AppShell } from "@/components/layout/app-shell"
+import { getCurrentUser } from "@/server/auth/session"
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
-  return <AppShell>{children}</AppShell>
+  return (
+    <Suspense fallback={<SignInFallback />}>
+      <SignedInShell>{children}</SignedInShell>
+    </Suspense>
+  )
+}
+
+async function SignedInShell({ children }: { children: ReactNode }) {
+  const user = await getCurrentUser()
+  if (!user) {
+    redirect("/login")
+  }
+
+  return <AppShell user={user}>{children}</AppShell>
+}
+
+function SignInFallback() {
+  return (
+    <Flex minH="100dvh" align="center" justify="center">
+      <Text color="fg.muted">Loading</Text>
+    </Flex>
+  )
 }

@@ -23,7 +23,7 @@ npm run db:migrate
 npm run db:seed
 ```
 
-Demo accounts, for when sign-in is added:
+Demo accounts:
 
 - `admin@northstar.dev`
 - `analyst@northstar.dev`

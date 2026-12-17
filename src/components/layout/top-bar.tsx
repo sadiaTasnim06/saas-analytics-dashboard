@@ -2,11 +2,12 @@
 
 import { Box, Button, Drawer, Flex } from "@chakra-ui/react"
 import { useState } from "react"
+import type { CurrentUser } from "@/features/auth/types"
 import { NavLinks } from "@/components/layout/nav-links"
 import { UserSlot } from "@/components/layout/user-slot"
 import { ColorModeButton } from "@/theme/color-mode"
 
-export function TopBar() {
+export function TopBar({ user }: { user: CurrentUser }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
@@ -25,7 +26,7 @@ export function TopBar() {
           </Button>
           <Box flex="1" />
           <ColorModeButton />
-          <UserSlot />
+          <UserSlot user={user} />
         </Flex>
         <Drawer.Root
           open={isMenuOpen}
