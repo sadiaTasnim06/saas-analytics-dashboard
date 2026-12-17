@@ -11,13 +11,13 @@ import {
 const demoUsers = [
   {
     id: "usr_admin",
-    email: "admin@northstar.dev",
+    email: "admin@wealthflow.dev",
     name: "Avery Chen",
     role: "ADMIN" as const,
   },
   {
     id: "usr_analyst",
-    email: "analyst@northstar.dev",
+    email: "analyst@wealthflow.dev",
     name: "Jordan Patel",
     role: "ANALYST" as const,
   },
@@ -38,7 +38,7 @@ async function main() {
     }
 
     await assertDemo(db, passwordHash)
-    console.log("Seeded Northstar demo data", firstCounts)
+    console.log("Seeded Wealthflow demo data", firstCounts)
   } finally {
     await db.$disconnect()
   }
@@ -90,10 +90,10 @@ async function assertDemo(db: ReturnType<typeof createDb>, passwordHash: string)
   }
 
   const admin = await db.user.findUniqueOrThrow({
-    where: { email: "admin@northstar.dev" },
+    where: { email: "admin@wealthflow.dev" },
   })
   const analyst = await db.user.findUniqueOrThrow({
-    where: { email: "analyst@northstar.dev" },
+    where: { email: "analyst@wealthflow.dev" },
   })
   if (admin.role !== "ADMIN" || analyst.role !== "ANALYST") {
     throw new Error("Demo users have the wrong roles")

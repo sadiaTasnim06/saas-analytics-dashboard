@@ -14,7 +14,7 @@ npm run lint
 
 ## Database
 
-Postgres runs in Docker. The seed writes the same fictional Northstar history every time.
+Postgres runs in Docker. The seed writes the same fictional Wealthflow history every time.
 
 ```bash
 cp .env.example .env
@@ -25,9 +25,9 @@ npm run db:seed
 
 Demo accounts:
 
-- `admin@northstar.dev`
-- `analyst@northstar.dev`
-- password: `northstar-demo`
+- `admin@wealthflow.dev`
+- `analyst@wealthflow.dev`
+- password: `wealthflow-demo`
 
 ## Metrics
 

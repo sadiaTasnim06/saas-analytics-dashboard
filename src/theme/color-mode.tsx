@@ -3,7 +3,7 @@
 import { Button, ClientOnly, Skeleton } from "@chakra-ui/react"
 import { ThemeProvider, useTheme, type ThemeProviderProps } from "next-themes"
 
-const COLOR_MODE_STORAGE_KEY = "northstar-color-mode"
+const COLOR_MODE_STORAGE_KEY = "wealthflow-color-mode"
 
 export function ColorModeProvider(props: ThemeProviderProps) {
   return (

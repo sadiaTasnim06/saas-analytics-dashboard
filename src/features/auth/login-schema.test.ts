@@ -15,7 +15,7 @@ describe("loginSchema", () => {
   })
 
   it("rejects an email that is not an address", () => {
-    const result = loginSchema.safeParse({ email: "avery", password: "northstar-demo" })
+    const result = loginSchema.safeParse({ email: "avery", password: "wealthflow-demo" })
 
     expect(result.success).toBe(false)
     if (!result.success) {
@@ -25,13 +25,13 @@ describe("loginSchema", () => {
 
   it("accepts a trimmed email and a password", () => {
     const result = loginSchema.safeParse({
-      email: "  admin@northstar.dev  ",
-      password: "northstar-demo",
+      email: "  admin@wealthflow.dev  ",
+      password: "wealthflow-demo",
     })
 
     expect(result.success).toBe(true)
     if (result.success) {
-      expect(result.data.email).toBe("admin@northstar.dev")
+      expect(result.data.email).toBe("admin@wealthflow.dev")
     }
   })
 })

@@ -1,6 +1,6 @@
 export const DEMO_AS_OF = new Date("2026-12-01T00:00:00.000Z")
 export const DEMO_CUSTOMER_COUNT = 80
-export const DEMO_PASSWORD = "northstar-demo"
+export const DEMO_PASSWORD = "wealthflow-demo"
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -435,7 +435,7 @@ function identityFor(index: number) {
 
   return {
     name,
-    email: `${firstName}.${lastName}.${index}@northstar.test`.toLowerCase(),
+    email: `${firstName}.${lastName}.${index}@wealthflow.test`.toLowerCase(),
     company: `${lastName} ${COMPANY_SUFFIXES[index % COMPANY_SUFFIXES.length]}`,
     country: COUNTRIES[index % COUNTRIES.length],
   }

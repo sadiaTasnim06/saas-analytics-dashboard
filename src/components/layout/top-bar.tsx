@@ -37,7 +37,7 @@ export function TopBar({ user }: { user: CurrentUser }) {
           <Drawer.Positioner>
             <Drawer.Content>
               <Drawer.Header>
-                <Drawer.Title>Northstar</Drawer.Title>
+                <Drawer.Title>Wealthflow</Drawer.Title>
               </Drawer.Header>
               <Drawer.Body>
                 <NavLinks onNavigate={() => setIsMenuOpen(false)} />

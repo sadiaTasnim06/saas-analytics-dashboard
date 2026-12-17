@@ -1,1 +1,1 @@
-export const SESSION_COOKIE = "northstar_session"
+export const SESSION_COOKIE = "wealthflow_session"

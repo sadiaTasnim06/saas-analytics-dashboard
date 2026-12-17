@@ -10,8 +10,8 @@ const bodyFont = Source_Sans_3({
 
 export const metadata: Metadata = {
   title: {
-    default: "Northstar Analytics",
-    template: "%s · Northstar Analytics",
+    default: "Wealthflow Analytics",
+    template: "%s · Wealthflow Analytics",
   },
   description: "Monitor revenue, customers, subscriptions, and product usage.",
 }

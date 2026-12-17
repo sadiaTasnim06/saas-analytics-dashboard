@@ -24,7 +24,7 @@ export function Sidebar() {
             fontWeight="semibold"
             _hover={{ textDecoration: "none" }}
           >
-            <NextLink href="/">Northstar</NextLink>
+            <NextLink href="/">Wealthflow</NextLink>
           </Link>
           <NavLinks />
         </Stack>

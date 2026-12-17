@@ -11,7 +11,7 @@ export default function LoginPage() {
       <Stack gap="6" w="full" maxW="sm">
         <Stack gap="1">
           <Heading size="lg">Sign in</Heading>
-          <Text color="fg.muted">Use your Northstar account to open the dashboard.</Text>
+          <Text color="fg.muted">Use your Wealthflow account to open the dashboard.</Text>
         </Stack>
         <LoginForm />
       </Stack>
