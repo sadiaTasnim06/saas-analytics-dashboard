@@ -84,6 +84,10 @@ export function planMatches(plan: Plan, filter: PlanFilter) {
   return filter === "ALL" || plan === filter
 }
 
+export function planAtTime(events: MetricEvent[], at: number): Plan | null {
+  return latestEvent(events, at)?.plan ?? null
+}
+
 function latestEvent(events: MetricEvent[], at: number) {
   let latest: MetricEvent | null = null
 
