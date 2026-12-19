@@ -1,4 +1,6 @@
-import { PlaceholderPage } from "@/components/layout/placeholder-page"
+import { Text } from "@chakra-ui/react"
+import { Suspense } from "react"
+import { OverviewScreen } from "@/features/overview/overview-screen"
 
 export const metadata = {
   title: "Overview",
@@ -6,9 +8,8 @@ export const metadata = {
 
 export default function OverviewPage() {
   return (
-    <PlaceholderPage
-      title="Overview"
-      description="Monthly revenue, active customers, churn, and growth will appear here."
-    />
+    <Suspense fallback={<Text color="fg.muted">Loading overview</Text>}>
+      <OverviewScreen />
+    </Suspense>
   )
 }

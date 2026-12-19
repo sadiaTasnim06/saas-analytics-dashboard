@@ -2,6 +2,7 @@ import { Flex, Text } from "@chakra-ui/react"
 import { redirect } from "next/navigation"
 import { Suspense, type ReactNode } from "react"
 import { AppShell } from "@/components/layout/app-shell"
+import { QueryProvider } from "@/components/query-provider"
 import { getCurrentUser } from "@/server/auth/session"
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
@@ -18,7 +19,11 @@ async function SignedInShell({ children }: { children: ReactNode }) {
     redirect("/login")
   }
 
-  return <AppShell user={user}>{children}</AppShell>
+  return (
+    <QueryProvider>
+      <AppShell user={user}>{children}</AppShell>
+    </QueryProvider>
+  )
 }
 
 function SignInFallback() {
